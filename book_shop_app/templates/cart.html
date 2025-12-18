@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Your Shopping Cart</h1>
+
+{% if items %}
+<div class="glass" style="padding: 2rem; border-radius: 16px;">
+    <table class="cart-table">
+        <thead>
+            <tr>
+                <th>Book</th>
+                <th>Author</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Subtotal</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+            <tr>
+                <td>{{ item['title'] }}</td>
+                <td>{{ item['author'] }}</td>
+                <td>₹{{ item['price'] }}</td>
+                <td>{{ item['quantity'] }}</td>
+                <td>₹{{ item['subtotal'] }}</td>
+                <td>
+                    <a href="{{ url_for('remove_from_cart', cart_id=item['cart_id']) }}" class="btn btn-secondary"
+                        style="padding: 0.3rem 0.8rem; font-size: 0.8rem;">Remove</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="cart-total">
+        Total: ₹{{ total }}
+    </div>
+
+    <div style="text-align: right;">
+        <form action="{{ url_for('checkout') }}" method="POST">
+            <button type="submit" class="btn" style="width: auto; padding: 1rem 3rem;">Produce to Checkout</button>
+        </form>
+    </div>
+</div>
+{% else %}
+<div class="glass" style="padding: 3rem; text-align: center; border-radius: 16px;">
+    <h2>Your cart is empty.</h2>
+    <a href="{{ url_for('index') }}" class="btn" style="margin-top: 1rem; width: auto;">Browse Books</a>
+</div>
+{% endif %}
+{% endblock %}

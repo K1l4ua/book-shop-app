@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="auth-container glass">
+    <div id="login-box" style="display: {{ 'none' if register else 'block' }};">
+        <h2 style="text-align: center; margin-bottom: 2rem;">Welcome Back</h2>
+        <form action="{{ url_for('login') }}" method="POST">
+            <div class="form-group">
+                <label class="form-label">Username</label>
+                <input type="text" name="username" class="form-control" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Password</label>
+                <input type="password" name="password" class="form-control" required>
+            </div>
+            <button type="submit" class="btn">Login</button>
+        </form>
+        <div class="toggle-links">
+            Don't have an account? <a href="#" onclick="toggleAuth()">Register</a>
+        </div>
+    </div>
+
+    <div id="register-box" style="display: {{ 'block' if register else 'none' }};">
+        <h2 style="text-align: center; margin-bottom: 2rem;">Create Account</h2>
+        <form action="{{ url_for('register') }}" method="POST">
+            <div class="form-group">
+                <label class="form-label">Username</label>
+                <input type="text" name="username" class="form-control" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Password</label>
+                <input type="password" name="password" class="form-control" required>
+            </div>
+
+            <h3 style="margin: 1.5rem 0 1rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.5rem;">
+                Details</h3>
+
+            <div class="form-group"><input type="text" name="full_name" placeholder="Full Name" class="form-control"
+                    required></div>
+            <div class="form-group"><input type="text" name="address" placeholder="Address" class="form-control"
+                    required></div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div class="form-group"><input type="text" name="city" placeholder="City" class="form-control" required>
+                </div>
+                <div class="form-group"><input type="text" name="state" placeholder="State" class="form-control"
+                        required></div>
+            </div>
+            <div class="form-group"><input type="text" name="country" placeholder="Country" class="form-control"
+                    required></div>
+            <div class="form-group"><input type="text" name="phone" placeholder="Phone" class="form-control" required>
+            </div>
+            <div class="form-group"><input type="email" name="gmail" placeholder="Gmail" class="form-control" required>
+            </div>
+            <div class="form-group"><input type="text" name="pincode" placeholder="Pincode (Optional)"
+                    class="form-control"></div>
+
+            <button type="submit" class="btn">Register</button>
+        </form>
+        <div class="toggle-links">
+            Already have an account? <a href="#" onclick="toggleAuth()">Login</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    function toggleAuth() {
+        const login = document.getElementById('login-box');
+        const register = document.getElementById('register-box');
+        if (login.style.display === 'none') {
+            login.style.display = 'block';
+            register.style.display = 'none';
+        } else {
+            login.style.display = 'none';
+            register.style.display = 'block';
+        }
+    }
+</script>
+{% endblock %}

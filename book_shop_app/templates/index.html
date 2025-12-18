@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+    <h1>Curated Collection</h1>
+    <form action="{{ url_for('index') }}" method="GET" style="display: flex; gap: 1rem;">
+        <input type="text" name="q" placeholder="Search books..." class="form-control" style="width: 300px;">
+        <button type="submit" class="btn">Search</button>
+    </form>
+</div>
+
+<div class="book-grid">
+    {% for book in books %}
+    <div class="book-card glass">
+        <div class="book-title">{{ book['title'] }}</div>
+        <div class="book-author">by {{ book['author'] }}</div>
+        <div style="font-size: 0.9rem; color: black; font-weight: 800;">Only {{ book['no_of_copies'] }} left</div>
+        <div class="book-price">₹{{ book['price'] }}</div>
+
+        <form action="{{ url_for('add_to_cart', book_id=book['book_id']) }}" method="POST">
+            {% if book['no_of_copies'] > 0 %}
+            <button type="submit" class="btn">Add to Cart</button>
+            {% else %}
+            <button type="button" class="btn btn-disabled" disabled>Out of Stock</button>
+            {% endif %}
+        </form>
+    </div>
+    {% else %}
+    <div class="glass" style="grid-column: 1 / -1; padding: 2rem; text-align: center;">
+        <h2>No books found.</h2>
+        <p>Try a different search or check back later.</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

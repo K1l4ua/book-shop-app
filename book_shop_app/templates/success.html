@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="glass success-card">
+    <div class="success-icon">
+        <i class="fa-solid fa-check-circle"></i>
+    </div>
+    <h1>Order Successful!</h1>
+    <p>Thank you for your purchase.</p>
+    <p class="book-author">Order ID: #{{ order_id }}</p>
+
+    <div style="margin-top: 2rem;">
+        <a href="{{ url_for('index') }}" class="btn">Continue Shopping</a>
+    </div>
+</div>
+{% endblock %}

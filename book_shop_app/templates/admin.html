@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+    <h1>Admin Dashboard</h1>
+    <a href="{{ url_for('admin_logout') }}" class="btn" style="background: rgba(255, 255, 255, 0.1);">Logout</a>
+</div>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+
+    <!-- Add Book Section -->
+    <div class="glass" style="padding: 2rem; border-radius: 16px;">
+        <h2>Add New Book</h2>
+        <form action="{{ url_for('add_book') }}" method="POST" style="margin-top: 1rem;">
+            <div class="form-group"><input type="number" name="book_id" placeholder="Book ID" class="form-control"
+                    required></div>
+            <div class="form-group"><input type="text" name="title" placeholder="Title" class="form-control" required>
+            </div>
+            <div class="form-group"><input type="text" name="author" placeholder="Author" class="form-control" required>
+            </div>
+            <div class="form-group"><input type="number" name="copies" placeholder="Copies" class="form-control"
+                    required></div>
+            <div class="form-group"><input type="text" name="price" placeholder="Price" class="form-control" required>
+            </div>
+            <button type="submit" class="btn">Add Book</button>
+        </form>
+    </div>
+
+    <!-- Manage Books Section -->
+    <div class="glass" style="padding: 2rem; border-radius: 16px; max-height: 500px; overflow-y: auto;">
+        <h2>Current Inventory</h2>
+        <table class="cart-table" style="font-size: 0.9rem;">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Title</th>
+                    <th>Stock</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for book in books %}
+                <tr>
+                    <td>{{ book['book_id'] }}</td>
+                    <td>{{ book['title'] }}</td>
+                    <td>{{ book['no_of_copies'] }}</td>
+                    <td>
+                        <a href="{{ url_for('delete_book', book_id=book['book_id']) }}"
+                            style="color: #ff5555;">Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="glass" style="margin-top: 2rem; padding: 2rem; border-radius: 16px;">
+    <h2>Recent Orders</h2>
+    <table class="cart-table">
+        <thead>
+            <tr>
+                <th>Order ID</th>
+                <th>User ID</th>
+                <th>Total</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for order in orders %}
+            <tr>
+                <td>{{ order['order_id'] }}</td>
+                <td>{{ order['user_id'] }}</td>
+                <td>₹{{ order['total_price'] }}</td>
+                <td>{{ order['order_date'] }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="4">No orders yet.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
